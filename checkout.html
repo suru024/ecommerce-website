@@ -5,7 +5,7 @@
 <body>
 <nav id="nav"></nav><main><h2>Checkout</h2>
 <div class="panel"><h3>Order Summary</h3><div id="sum"></div></div>
-<form class="panel" id="f"><h3>Delivery Details</h3>
+<form class="panel" id="f" novalidate><h3>Delivery Details</h3>
 <input name="name" placeholder="Full name" required>
 <input name="phone" placeholder="Phone number (10 digits)" pattern="[0-9]{10}" required>
 <textarea name="address" placeholder="Full address" required></textarea>
@@ -21,6 +21,7 @@ if (U) {
   $('#sum').innerHTML = c.items.map(i => `<p>${esc(i.product.name)} × ${i.qty} — ₹${i.product.price * i.qty}</p>`).join('') + `<b>Total: ₹${c.total}</b>`;
   $('#f').onsubmit = e => {
     e.preventDefault();
+  if (!ok(e.target)) return;
     const d = Object.fromEntries(new FormData(e.target));
     const products = DB.get('products', []);
     for (const i of c.items) {

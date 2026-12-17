@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Add Product | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<nav id="nav"></nav><main><form class="panel" id="f"><h2>Add Product</h2>
+<nav id="nav"></nav><main><form class="panel" id="f" novalidate><h2>Add Product</h2>
 <input name="name" placeholder="Product name" required>
 <input name="price" type="number" min="1" placeholder="Price (₹)" required>
 <input name="stock" type="number" min="0" placeholder="Stock quantity" required>
@@ -16,6 +16,7 @@
 if (guard('admin')) {
   $('#f').onsubmit = e => {
     e.preventDefault();
+  if (!ok(e.target)) return;
     const d = Object.fromEntries(new FormData(e.target));
     const products = DB.get('products', []);
     products.push({ id: Date.now(), name: d.name.trim(), price: Number(d.price), stock: Number(d.stock), description: d.description, image: d.image.trim() });

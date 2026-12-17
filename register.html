@@ -4,7 +4,7 @@
 <title>Register | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="box"><h2>Create Account</h2>
-<form id="f"><input name="name" placeholder="Full name" required>
+<form id="f" novalidate><input name="name" placeholder="Full name" required>
 <input name="email" type="email" placeholder="Email" required>
 <input name="password" type="password" placeholder="Password (min 6)" minlength="6" required>
 <button>Register</button></form>
@@ -14,6 +14,7 @@
 
 $('#f').onsubmit = e => {
   e.preventDefault();
+  if (!ok(e.target)) return;
   const d = Object.fromEntries(new FormData(e.target));
   const users = DB.get('users', []);
   const email = d.email.trim().toLowerCase();

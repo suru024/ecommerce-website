@@ -4,7 +4,7 @@
 <title>Admin Login | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <div class="box"><h2>Admin Login</h2>
-<form id="f"><input name="email" type="email" placeholder="Admin email" required>
+<form id="f" novalidate><input name="email" type="email" placeholder="Admin email" required>
 <input name="password" type="password" placeholder="Password" required>
 <button>Login</button></form><p><a href="login.html">← User login</a></p></div>
 <script src="app.js"></script>
@@ -12,6 +12,7 @@
 
 $('#f').onsubmit = e => {
   e.preventDefault();
+  if (!ok(e.target)) return;
   const d = Object.fromEntries(new FormData(e.target));
   const u = DB.get('users', []).find(x => x.email === d.email.trim().toLowerCase() && x.password === d.password && x.role === 'admin');
   if (!u) return toast('Invalid email or password', false);
