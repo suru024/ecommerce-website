@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Orders | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>All Orders</h2><div id="list"></div></main>
+<script src="app.js"></script>
+<script>
+
+const S = ['Placed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+function setStatus(id, v) {
+  const o = DB.get('orders', []); o.find(x => x.id === id).status = v; DB.set('orders', o); toast('Status updated');
+}
+if (guard('admin')) {
+  const o = DB.get('orders', []).slice().reverse();
+  $('#list').innerHTML = o.map(x => `<div class="panel"><b>Order #${x.id}</b> — ₹${x.total} (${esc(x.payment)})
+    <p>${x.items.map(i => esc(i.name) + ' × ' + i.qty).join(', ')}</p>
+    <p>${esc(x.customer.name)} · ${esc(x.customer.phone)}<br>${esc(x.customer.address)}</p>
+    <select onchange="setStatus(${x.id}, this.value)">${S.map(s => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>`).join('') || '<p>No orders yet.</p>';
+}
+</script></body></html>

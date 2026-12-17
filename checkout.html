@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>Checkout</h2>
+<div class="panel"><h3>Order Summary</h3><div id="sum"></div></div>
+<form class="panel" id="f"><h3>Delivery Details</h3>
+<input name="name" placeholder="Full name" required>
+<input name="phone" placeholder="Phone number (10 digits)" pattern="[0-9]{10}" required>
+<textarea name="address" placeholder="Full address" required></textarea>
+<h3>Payment</h3><label><input type="radio" checked style="width:auto"> Cash on Delivery</label><br><br>
+<button>Place Order</button></form></main>
+<script src="app.js"></script>
+<script>
+
+const U = guard('user');
+if (U) {
+  const c = cartView(U.id);
+  if (!c.items.length) location.href = 'cart.html';
+  $('#sum').innerHTML = c.items.map(i => `<p>${esc(i.product.name)} × ${i.qty} — ₹${i.product.price * i.qty}</p>`).join('') + `<b>Total: ₹${c.total}</b>`;
+  $('#f').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const products = DB.get('products', []);
+    for (const i of c.items) {
+      const p = products.find(x => x.id === i.product.id);
+      if (!p || i.qty > p.stock) return toast(i.product.name + ' is out of stock', false);
+    }
+    c.items.forEach(i => products.find(x => x.id === i.product.id).stock -= i.qty);
+    const orders = DB.get('orders', []);
+    orders.push({ id: Date.now(), userId: U.id, customer: d,
+      items: c.items.map(i => ({ name: i.product.name, price: i.product.price, qty: i.qty })),
+      total: c.total, payment: 'Cash on Delivery', status: 'Placed', createdAt: new Date().toISOString() });
+    DB.set('orders', orders); DB.set('products', products); DB.set('cart_' + U.id, []);
+    toast('🎉 Order has been placed!');
+    setTimeout(() => location.href = 'orders.html?placed=1', 1500);
+  };
+}
+</script></body></html>

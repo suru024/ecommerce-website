@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Product | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><form class="panel" id="f"><h2>Add Product</h2>
+<input name="name" placeholder="Product name" required>
+<input name="price" type="number" min="1" placeholder="Price (₹)" required>
+<input name="stock" type="number" min="0" placeholder="Stock quantity" required>
+<textarea name="description" placeholder="Description"></textarea>
+<input name="image" placeholder="Image URL (https://...) or an emoji like 📱">
+<button>Add Product</button></form></main>
+<script src="app.js"></script>
+<script>
+
+if (guard('admin')) {
+  $('#f').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const products = DB.get('products', []);
+    products.push({ id: Date.now(), name: d.name.trim(), price: Number(d.price), stock: Number(d.stock), description: d.description, image: d.image.trim() });
+    DB.set('products', products);
+    toast('Product added'); e.target.reset();
+  };
+}
+</script></body></html>

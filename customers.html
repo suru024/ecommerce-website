@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customers | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>Customers</h2>
+<table class="table"><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Orders</th></tr></thead><tbody id="t"></tbody></table></main>
+<script src="app.js"></script>
+<script>
+
+if (guard('admin')) {
+  const orders = DB.get('orders', []);
+  $('#t').innerHTML = DB.get('users', []).filter(u => u.role === 'user').map(u =>
+    `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${new Date(u.createdAt).toLocaleDateString()}</td><td>${orders.filter(o => o.userId === u.id).length}</td></tr>`).join('')
+    || '<tr><td colspan="4">No customers yet</td></tr>';
+}
+</script></body></html>

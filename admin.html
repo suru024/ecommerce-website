@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>Admin Dashboard</h2><div class="stats" id="stats"></div>
+<p><a href="add-product.html"><button>+ Add Product</button></a>
+<a href="admin-orders.html"><button>View Orders</button></a>
+<a href="customers.html"><button>View Customers</button></a></p>
+<h3>Products</h3><table class="table"><thead><tr><th>Name</th><th>Price</th><th>Stock</th></tr></thead><tbody id="p"></tbody></table></main>
+<script src="app.js"></script>
+<script>
+
+if (guard('admin')) {
+  const p = DB.get('products', []), o = DB.get('orders', []), c = DB.get('users', []).filter(u => u.role === 'user');
+  $('#stats').innerHTML = [['Products', p.length], ['Orders', o.length], ['Customers', c.length], ['Revenue', '₹' + o.reduce((s, x) => s + x.total, 0)]]
+    .map(s => `<div class="stat"><b>${s[1]}</b>${s[0]}</div>`).join('');
+  $('#p').innerHTML = p.map(x => `<tr><td>${esc(x.name)}</td><td>₹${x.price}</td><td>${x.stock}</td></tr>`).join('');
+}
+</script></body></html>

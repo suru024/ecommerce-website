@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>Products</h2>
+<input id="q" placeholder="Search products..."><div class="grid" id="grid"></div></main>
+<script src="app.js"></script>
+<script>
+
+const U = guard('user');
+if (U) {
+  const all = DB.get('products', []);
+  const draw = list => {
+    $('#grid').innerHTML = list.map(p => `<div class="card"><a href="product.html?id=${p.id}">${pic(p)}<h3>${esc(p.name)}</h3></a>
+      <p class="price">₹${p.price}</p>
+      <button onclick="addToCart(${p.id})" ${p.stock ? '' : 'disabled'}>${p.stock ? 'Add to cart' : 'Out of stock'}</button></div>`).join('') || '<p>No products found</p>';
+  };
+  $('#q').oninput = e => draw(all.filter(p => p.name.toLowerCase().includes(e.target.value.toLowerCase())));
+  draw(all);
+}
+</script></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Orders | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav><main><h2>My Orders</h2><div id="banner"></div><div id="list"></div></main>
+<script src="app.js"></script>
+<script>
+
+const U = guard('user');
+if (U) {
+  if (new URLSearchParams(location.search).get('placed'))
+    $('#banner').innerHTML = '<div class="banner">✅ Your order has been placed successfully. Pay cash on delivery.</div>';
+  const o = DB.get('orders', []).filter(x => x.userId === U.id).reverse();
+  $('#list').innerHTML = o.map(x => `<div class="panel"><b>Order #${x.id}</b> <span class="badge">${esc(x.status)}</span>
+    <p>${x.items.map(i => esc(i.name) + ' × ' + i.qty).join(', ')}</p>
+    <p>Total: <b>₹${x.total}</b> · ${esc(x.payment)}</p>
+    <small>${new Date(x.createdAt).toLocaleString()} · Deliver to: ${esc(x.customer.address)}</small></div>`).join('') || '<p>No orders yet.</p>';
+}
+</script></body></html>

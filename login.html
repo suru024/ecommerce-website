@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | ShopEasy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="box"><h2>User Login</h2>
+<form id="f"><input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password" required>
+<button>Login</button></form>
+<p>New here? <a href="register.html">Register</a> · <a href="admin-login.html">Admin login</a></p></div>
+<script src="app.js"></script>
+<script>
+
+$('#f').onsubmit = e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const u = DB.get('users', []).find(x => x.email === d.email.trim().toLowerCase() && x.password === d.password && x.role === 'user');
+  if (!u) return toast('Invalid email or password', false);
+  DB.set('session', u.id);
+  location.href = 'dashboard.html';
+};
+</script></body></html>
